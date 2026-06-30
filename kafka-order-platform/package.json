@@ -1,0 +1,27 @@
+{
+  "name": "kafka-order-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Production-style Kafka microservices demo for interview preparation.",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "services/*"
+  ],
+  "scripts": {
+    "topics:create": "node scripts/create-topics.js",
+    "sample:orders": "node scripts/send-sample-orders.js",
+    "dev:order": "npm --workspace @kafka-demo/order-service run dev",
+    "dev:inventory": "npm --workspace @kafka-demo/inventory-service run dev",
+    "dev:payment": "npm --workspace @kafka-demo/payment-service run dev",
+    "dev:notification": "npm --workspace @kafka-demo/notification-service run dev",
+    "check": "node --check packages/shared/index.js && node --check scripts/create-topics.js && node --check scripts/send-sample-orders.js && node --check services/order-service/src/index.js && node --check services/inventory-service/src/index.js && node --check services/payment-service/src/index.js && node --check services/notification-service/src/index.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}
+
